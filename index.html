@@ -1,52 +1,379 @@
-<!DOCTYPE html>
-<html>
+<!doctype html>
+<html lang="ar" dir="rtl">
 <head>
-<title>oty - My Site</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>عثمان معروف</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Readex+Pro:wght@500;600&display=swap">
 <style>
+/* Layout: one centered column. Hero (photo, name, icons), then about, skills, services, contact.
+   Palette: navy text, royal blue accent, yellow highlights. Direction (RTL/LTR) follows the chosen language. */
+:root {
+  --bg: #f3f6fc;
+  --surface: #ffffff;
+  --fg: #0b1f4b;
+  --muted: #4a5a7d;
+  --line: #d7dff0;
+  --accent: #1b4fd8;
+  --accent-fg: #ffffff;
+  --accent-soft: #e3ebfd;
+  --gold: #f2b705;
+  --gold-fg: #0b1f4b;
+
+  --font-display: "Readex Pro", "IBM Plex Sans Arabic", system-ui, sans-serif;
+  --font-body: "IBM Plex Sans Arabic", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --radius: 14px;
+  --wrap: 760px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #08122b; --surface: #0f1d42; --fg: #e9eefc; --muted: #9fb0d6;
+    --line: #22325f; --accent: #6c97ff; --accent-fg: #08122b; --accent-soft: #16285a;
+    --gold: #ffcf3d; --gold-fg: #0b1f4b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #08122b; --surface: #0f1d42; --fg: #e9eefc; --muted: #9fb0d6;
+  --line: #22325f; --accent: #6c97ff; --accent-fg: #08122b; --accent-soft: #16285a;
+  --gold: #ffcf3d; --gold-fg: #0b1f4b;
+  color-scheme: dark;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  background: #111;
-  color: white;
-  font-family: sans-serif;
-  text-align: center;
-  padding: 60px 20px;
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  line-height: 1.8;
+  padding-block: 0 3rem;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
-h1 { color: #00ff88; font-size: 55px; margin: 10px; }
-h2 { color: #00ff88; margin-top: 40px; }
-p { color: #ccc; font-size: 20px; }
-.card {
-  background: #1e1e1e;
-  max-width: 500px;
-  margin: 20px auto;
-  padding: 25px;
-  border-radius: 15px;
+.wrap { max-width: var(--wrap); margin-inline: auto; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.35; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+
+/* Top bar */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px);
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+  padding-block: .75rem; background: var(--bg); border-bottom: 1px solid var(--line);
+  z-index: 5;
 }
-a {
-  display: inline-block;
-  background: #00ff88;
-  color: black;
-  text-decoration: none;
-  padding: 12px 25px;
-  margin: 8px;
-  border-radius: 10px;
-  font-weight: bold;
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 10;
 }
-.avatar{width:90px;height:90px;margin:auto;background:#00ff88;color:black;border-radius:50%;font-size:45px;font-weight:bold;line-height:90px}</style>
+.nav { display: flex; flex-wrap: wrap; gap: .25rem 1rem; font-size: .95rem; min-width: 0; }
+.nav a { text-decoration: none; color: var(--muted); padding: .15rem 0; }
+.nav a:hover { color: var(--accent); }
+.tools { display: flex; gap: .5rem; flex: none; }
+.icon-btn {
+  min-width: 2.5rem; height: 2.5rem; padding-inline: .7rem; border-radius: 999px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--fg);
+  font: inherit; font-size: .9rem; font-weight: 500; cursor: pointer;
+  display: grid; place-items: center;
+}
+.icon-btn:hover { border-color: var(--accent); color: var(--accent); }
+
+/* Hero */
+.hero { display: grid; grid-template-columns: auto 1fr; gap: 1.75rem; align-items: center; padding-block: 3rem 2.5rem; }
+.avatar {
+  width: 9rem; height: 9rem; border-radius: 50%; overflow: hidden;
+  background: var(--accent-soft); border: 4px solid var(--gold);
+}
+.avatar img, .avatar svg { width: 100%; height: 100%; object-fit: cover; display: block; }
+.avatar svg { color: var(--accent); }
+.hero h1 { font-size: clamp(1.9rem, 5vw, 2.8rem); }
+.hero .role { color: var(--accent); font-weight: 600; margin-top: .25rem; }
+.hero .tagline { color: var(--muted); margin-top: .75rem; max-width: 44ch; }
+
+/* Social icons */
+.socials { display: flex; flex-wrap: wrap; gap: .6rem; margin-top: 1.25rem; padding: 0; list-style: none; }
+.socials a {
+  display: grid; place-items: center; width: 2.9rem; height: 2.9rem; border-radius: 50%;
+  border: 1px solid var(--line); background: var(--surface); color: var(--accent);
+  transition: transform .15s ease, background-color .15s ease;
+}
+.socials a:hover { background: var(--gold); border-color: var(--gold); color: var(--gold-fg); transform: translateY(-2px); }
+.socials svg { width: 1.45rem; height: 1.45rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.socials svg .solid { fill: currentColor; stroke: none; }
+
+/* Sections */
+section { padding-block: 2rem; border-top: 1px solid var(--line); scroll-margin-top: 4.5rem; }
+section h2 { font-size: 1.4rem; margin-bottom: 1rem; }
+section h2::after { content: ""; display: block; width: 2.5rem; height: 3px; background: var(--gold); margin-top: .4rem; border-radius: 2px; }
+.about p + p { margin-top: .75rem; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; padding: 0; margin: 0; list-style: none; }
+.chips li { background: var(--accent-soft); color: var(--accent); padding: .3rem 1rem; border-radius: 999px; font-size: .95rem; font-weight: 600; }
+
+.services { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 15rem), 1fr)); gap: 1rem; }
+.service { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 1.25rem; min-width: 0; }
+.service h3 { font-size: 1.05rem; margin-bottom: .4rem; }
+.service p { color: var(--muted); font-size: .95rem; }
+
+/* Contact */
+.contact-row { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+.email { direction: ltr; unicode-bidi: isolate; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: .4rem .9rem; overflow-wrap: anywhere; min-width: 0; }
+.btn {
+  font: inherit; cursor: pointer; border: 0; border-radius: 10px; text-decoration: none;
+  background: var(--accent); color: var(--accent-fg); padding: .45rem 1.1rem; font-weight: 500; display: inline-block;
+}
+.btn:hover { filter: brightness(1.1); }
+.btn.gold { background: var(--gold); color: var(--gold-fg); font-weight: 600; }
+.contact-row + .contact-row { margin-top: .9rem; }
+
+footer { padding-top: 1.5rem; border-top: 1px solid var(--line); color: var(--muted); font-size: .88rem; }
+
+@media (max-width: 560px) {
+  .hero { grid-template-columns: 1fr; justify-items: center; text-align: center; padding-block: 2rem; }
+  .avatar { width: 7.5rem; height: 7.5rem; }
+  .hero .tagline { margin-inline: auto; }
+  .socials { justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .socials a { transition: none; }
+}
+[hidden] { display: none !important; }
+</style>
+
 </head>
 <body>
+<div class="wrap">
+  <header class="topbar">
+    <nav class="nav" id="nav"></nav>
+    <div class="tools">
+      <button class="icon-btn" id="langBtn" type="button"></button>
+      <button class="icon-btn" id="themeBtn" type="button" aria-label="Theme">◐</button>
+    </div>
+  </header>
 
-<img src='me.jpg' class='avatar'><h1>Salam, ana oty</h1>
-<p>I am learning to build websites</p>
+  <main>
+    <div class="hero">
+      <div class="avatar" id="avatar"></div>
+      <div>
+        <h1 id="name"></h1>
+        <p class="role" id="role"></p>
+        <p class="tagline" id="tagline"></p>
+        <ul class="socials" id="socials"></ul>
+      </div>
+    </div>
 
-<div class="card">
-  <h2>شنو كنعرف ندير</h2>
-  <p>HTML - CSS - JavaScript - Linux</p>
+    <section id="about"><h2 id="aboutTitle"></h2><div id="aboutText"></div></section>
+    <section id="skills"><h2 id="skillsTitle"></h2><ul class="chips" id="skillList"></ul></section>
+    <section id="services"><h2 id="servicesTitle"></h2><div class="services" id="serviceList"></div></section>
+    <section id="contact">
+      <h2 id="contactTitle"></h2>
+      <div class="contact-row">
+        <span class="email" id="emailText"></span>
+        <button class="btn" id="copyBtn" type="button"></button>
+      </div>
+      <div class="contact-row" id="waRow"><a class="btn gold" id="waBtn" target="_blank" rel="noopener noreferrer"></a></div>
+    </section>
+  </main>
+
+  <footer id="footer"></footer>
 </div>
 
-<div class="card">
-  <h2>تواصل معايا</h2>
-  <a href="https://www.instagram.com/maa_rouf_oty">Instagram</a>
-  <a href="https://wa.me/">WhatsApp</a>
-</div>
+<script>
+/* ============================================================
+   CONFIG: هنا كتبدل كلشي / Tout se modifie ici.
+   - socials: حط الرابط ديال كل تطبيق. الأيقونة كتبان بوحدها حسب type.
+     واتساب: https://wa.me/212XXXXXXXXX  (الرقم بالصيغة الدولية بلا + وبلا صفر)
+   - كل قسم خاوي كيتخبى بوحدو.
+   ============================================================ */
+const CONFIG = {
+  photo: "me.jpg",           // الملف خاصو يكون جنب index.html. إلى ما لقاهش كتبان الصورة الفارغة
+  email: "otymaarouf@gmail.com",
 
+  socials: [
+    { type: "whatsapp",  url: "https://wa.me/212615857776" },
+    { type: "instagram", url: "https://www.instagram.com/maa_rouf_oty" },
+    { type: "telegram",  url: "https://t.me/+212615857776" }
+    // نوع آخر؟ زيد سطر بـ type: "link" كتبان أيقونة رابط عامة.
+  ],
+
+  ar: {
+    name: "عثمان معروف",
+    role: "أستاذ وطالب",
+    tagline: "أتقن الأوفيس وأعلّمه لكل من يريد أن يتعلم.",
+    about: [
+      "أنا عثمان معروف، أستاذ وطالب في الوقت نفسه. أتقن برامج Word وExcel وPowerPoint، وأستعمل حزمة Office في عملي ودراستي كل يوم.",
+      "أعلّم كل من يريد أن يتعلم العمل بالأوفيس، وأنجز السير الذاتية وتقارير التدريب والعروض التقديمية للطلبة ولكل من يحتاجها."
+    ],
+    skills: ["Word", "Excel", "PowerPoint", "حزمة Office", "التدريس"],
+    services: [
+      { title: "السيرة الذاتية (CV)", text: "تصميم سيرة ذاتية مرتبة وواضحة تناسب مجالك." },
+      { title: "تقرير التدريب", text: "إعداد تقرير التدريب كاملا: تنسيق، فهرس، ترقيم وغلاف." },
+      { title: "العروض التقديمية", text: "عروض PowerPoint للطلبة ولكل من يحتاجها، بتصميم بسيط ومقروء." },
+      { title: "دروس في الأوفيس", text: "تعلّم Word وExcel وPowerPoint من الصفر، خطوة بخطوة." }
+    ]
+  },
+
+  fr: {
+    name: "Othmane Maarouf",
+    role: "Enseignant et étudiant",
+    tagline: "Je maîtrise Office et je l'enseigne à tous ceux qui veulent apprendre.",
+    about: [
+      "Je suis Othmane Maarouf, enseignant et étudiant à la fois. Je maîtrise Word, Excel et PowerPoint et j'utilise la suite Office au quotidien, dans mon travail comme dans mes études.",
+      "J'apprends à utiliser Office à toute personne qui souhaite apprendre, et je réalise des CV, des rapports de stage et des présentations pour les étudiants et pour toute personne qui en a besoin."
+    ],
+    skills: ["Word", "Excel", "PowerPoint", "Suite Office", "Enseignement"],
+    services: [
+      { title: "CV", text: "Un CV clair et bien présenté, adapté à votre domaine." },
+      { title: "Rapport de stage", text: "Rapport complet : mise en page, sommaire, numérotation et page de garde." },
+      { title: "Présentations", text: "Des présentations PowerPoint pour les étudiants et tous ceux qui en ont besoin, simples et lisibles." },
+      { title: "Cours d'Office", text: "Apprenez Word, Excel et PowerPoint depuis zéro, pas à pas." }
+    ]
+  }
+};
+
+/* واجهة الموقع بالعربية والفرنسية */
+const UI = {
+  ar: { dir: "rtl", switchTo: "Français", nav: { about: "عني", skills: "مهاراتي", services: "خدماتي", contact: "تواصل" },
+        about: "عني", skills: "ما أتقنه", services: "ما أقدمه", contact: "تواصل معي",
+        copy: "نسخ البريد", copied: "تم النسخ ✓", select: "حدد البريد وانسخه", wa: "راسلني على واتساب", theme: "تبديل الوضع الليلي",
+        names: { whatsapp: "واتساب", instagram: "إنستغرام", telegram: "تيليغرام", link: "رابط" } },
+  fr: { dir: "ltr", switchTo: "العربية", nav: { about: "À propos", skills: "Compétences", services: "Services", contact: "Contact" },
+        about: "À propos", skills: "Ce que je maîtrise", services: "Ce que je propose", contact: "Me contacter",
+        copy: "Copier l'e-mail", copied: "Copié ✓", select: "Sélectionnez l'e-mail et copiez-le", wa: "Écrivez-moi sur WhatsApp", theme: "Changer de thème",
+        names: { whatsapp: "WhatsApp", instagram: "Instagram", telegram: "Telegram", link: "Lien" } }
+};
+
+/* أيقونات التطبيقات (SVG) */
+const ICONS = {
+  whatsapp: '<path d="M3 21l1.6-4.7A9 9 0 1 1 8 19.5z"/><path class="solid" d="M9.2 7.6c-.5.3-.9 1-.7 1.9.5 2.7 3.1 5.2 5.8 5.8.9.2 1.6-.2 1.9-.7l.2-.5-2.1-1.1-.9.9c-1.1-.4-2.2-1.4-2.6-2.6l.9-.9-1-2.1z"/>',
+  instagram: '<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="solid" cx="17.3" cy="6.7" r="1.1"/>',
+  telegram: '<path d="M21.5 3.5 2.8 10.7l5.4 2.1 2.2 6.4 3.1-3.9 5 3.7z"/><path d="M8.2 12.8 21.5 3.5"/>',
+  link: '<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>'
+};
+
+/* ============================================================
+   من هنا لتحت كود الموقع. ماكاين حتى حاجة تبدل.
+   ============================================================ */
+(function () {
+  const $ = (id) => document.getElementById(id);
+  const root = document.documentElement;
+  const isHttp = (u) => /^https?:\/\//i.test(u || "");
+  const el = (tag, props = {}, children = []) => {
+    const node = Object.assign(document.createElement(tag), props);
+    children.forEach((c) => node.append(c));
+    return node;
+  };
+  const store = {
+    get(k) { try { return localStorage.getItem(k); } catch (e) { return null; } },
+    set(k, v) { try { localStorage.setItem(k, v); } catch (e) {} }
+  };
+
+  let lang = store.get("lang") === "fr" ? "fr" : "ar";
+
+  function placeholder() {
+    return '<svg viewBox="0 0 100 100" role="img" fill="currentColor"><circle cx="50" cy="38" r="17" opacity=".55"/><path d="M15 100c0-22 15-37 35-37s35 15 35 37z" opacity=".55"/></svg>';
+  }
+
+  // Photo (does not depend on language).
+  const avatar = $("avatar");
+  if (CONFIG.photo) {
+    const img = el("img", { src: CONFIG.photo, alt: "" });
+    img.onerror = () => { img.remove(); avatar.innerHTML = placeholder(); };
+    avatar.append(img);
+  } else {
+    avatar.innerHTML = placeholder();
+  }
+
+  function render() {
+    const t = CONFIG[lang], u = UI[lang];
+    root.lang = lang;
+    root.dir = u.dir;
+    document.title = t.name;
+
+    $("name").textContent = t.name;
+    $("role").textContent = t.role;
+    $("tagline").textContent = t.tagline;
+    avatar.firstElementChild && avatar.firstElementChild.tagName === "IMG" && (avatar.firstElementChild.alt = t.name);
+
+    // Social icons: the label is for screen readers and the tooltip.
+    const socialList = $("socials");
+    socialList.replaceChildren();
+    CONFIG.socials.filter((s) => isHttp(s.url)).forEach((s) => {
+      const type = ICONS[s.type] ? s.type : "link";
+      const a = el("a", { href: s.url, target: "_blank", rel: "noopener noreferrer", title: u.names[type], ariaLabel: u.names[type] });
+      a.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICONS[type] + "</svg>";
+      socialList.append(el("li", {}, [a]));
+    });
+    socialList.hidden = !socialList.children.length;
+
+    $("aboutTitle").textContent = u.about;
+    $("aboutText").replaceChildren(...t.about.map((x) => el("p", { textContent: x })));
+    $("skillsTitle").textContent = u.skills;
+    $("skillList").replaceChildren(...t.skills.map((x) => el("li", { textContent: x })));
+    $("servicesTitle").textContent = u.services;
+    $("serviceList").replaceChildren(...t.services.map((s) =>
+      el("article", { className: "service" }, [el("h3", { textContent: s.title }), el("p", { textContent: s.text })])));
+    $("contactTitle").textContent = u.contact;
+    $("emailText").textContent = CONFIG.email;
+    $("copyBtn").textContent = u.copy;
+
+    const wa = CONFIG.socials.find((s) => s.type === "whatsapp" && isHttp(s.url));
+    $("waRow").hidden = !wa;
+    if (wa) { $("waBtn").href = wa.url; $("waBtn").textContent = u.wa; }
+
+    // Show only the sections that have content.
+    const has = { about: t.about.length, skills: t.skills.length, services: t.services.length, contact: CONFIG.email || wa };
+    $("nav").replaceChildren();
+    Object.keys(has).forEach((id) => {
+      $(id).hidden = !has[id];
+      if (has[id]) $("nav").append(el("a", { href: "#" + id, textContent: u.nav[id] }));
+    });
+
+    $("langBtn").textContent = u.switchTo;
+    $("langBtn").lang = lang === "ar" ? "fr" : "ar";
+    $("themeBtn").ariaLabel = u.theme;
+    $("footer").textContent = "© " + new Date().getFullYear() + " " + t.name;
+  }
+
+  $("langBtn").addEventListener("click", () => {
+    lang = lang === "ar" ? "fr" : "ar";
+    store.set("lang", lang);
+    render();
+  });
+
+  $("copyBtn").addEventListener("click", async () => {
+    const btn = $("copyBtn"), u = UI[lang];
+    try {
+      await navigator.clipboard.writeText(CONFIG.email);
+      btn.textContent = u.copied;
+    } catch (e) {
+      const range = document.createRange();
+      range.selectNodeContents($("emailText"));
+      const sel = getSelection(); sel.removeAllRanges(); sel.addRange(range);
+      btn.textContent = u.select;
+    }
+    setTimeout(() => (btn.textContent = UI[lang].copy), 2000);
+  });
+
+  // Theme toggle, remembered per browser when storage is available.
+  const savedTheme = store.get("theme");
+  if (savedTheme) root.dataset.theme = savedTheme;
+  $("themeBtn").addEventListener("click", () => {
+    const dark = root.dataset.theme
+      ? root.dataset.theme === "dark"
+      : matchMedia("(prefers-color-scheme: dark)").matches;
+    root.dataset.theme = dark ? "light" : "dark";
+    store.set("theme", root.dataset.theme);
+  });
+
+  render();
+})();
+</script>
 </body>
 </html>
